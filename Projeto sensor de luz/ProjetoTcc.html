@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>App Controle Sensor de Luz</title>
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-label="App controle sensor de luz">
+    <header>
+      <div>
+        <h1>Controle do Sensor de Luz</h1>
+        <div class="sub">Branco e cinza — app simples para monitorar e controlar</div>
+      </div>
+      <div class="sub" id="connectionLabel">Desconectado</div>
+    </header>
+
+    <section class="left">
+      <div class="readout">
+        <div class="lux">
+          <div class="value" id="luxValue">--</div>
+          <div class="unit">lux</div>
+        </div>
+        <div class="status">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong id="lampState">Lâmpada: —</strong>
+            <div class="badges">
+              <div class="badge" id="ipBadge">IP: -</div>
+              <div class="badge" id="fwBadge">FW: -</div>
+            </div>
+          </div>
+          <div id="infoText" class="sub">Última atualização: —</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-row">
+          <button class="btn" id="connectBtn" onclick="connect()">Conectar</button>
+          <button class="btn primary" id="toggleBtn" onclick="toggleLamp()">Ligar/Desligar</button>
+          <button class="btn" onclick="simulateNow()">Simular leitura</button>
+        </div>
+
+        <div class="control-row">
+          <label style="min-width:100px">Threshold automático</label>
+          <div style="flex:1" class="slider-wrap">
+            <input type="range" id="threshold" min="0" max="1000" value="300" oninput="updateThresholdLabel(this.value)">
+            <div style="min-width:70px;text-align:right" id="thresholdLabel">300 lux</div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label style="min-width:100px">Modo</label>
+          <select id="modeSelect" onchange="setMode(this.value)">
+            <option value="auto">Automático</option>
+            <option value="manual">Manual</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Ações rápidas</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:600">Lâmpada</div>
+              <div class="sub">Controle on/off remoto</div>
+            </div>
+            <div class="toggle">
+              <div id="lampSwitch" class="switch" role="switch" aria-checked="false" onclick="toggleKnob()">
+                <input type="checkbox" id="lampCheckbox">
+                <div class="knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px dashed #eee;padding-top:10px">
+            <div style="font-weight:600">Conexão</div>
+            <div class="sub">IP do dispositivo</div>
+            <input id="deviceIp" placeholder="192.168.4.1" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--muted);margin-top:8px">
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="saveIp()">Salvar</button>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+    </aside>
+
+    <footer>Este é um protótipo — substitua as chamadas de rede pelo IP do seu ESP32 ou pela sua API.</footer>
+  </div>
+
+   <!-- NOVOS BOTOES FIXOS NO RODAPE -->
+  <div class="fixed-footer-buttons">
+  <button class="btn" onclick="window.location.href='cadastro.html'">Cadastrar dispositivo</button>
+  <button class="btn primary" onclick="verConsumo()">Ver consumo mensal</button>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

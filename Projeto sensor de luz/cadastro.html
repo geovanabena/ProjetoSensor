@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Dispositivo</title>
+  <link rel="stylesheet" href="cadastro.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-label="Cadastro de dispositivo">
+    <header>
+      <h1>Cadastro de Dispositivo</h1>
+      <div class="sub">Informe os dados do seu sensor para registrar</div>
+    </header>
+
+    <section class="left" style="padding: 24px;">
+      <form id="cadastroForm" style="display:flex; flex-direction: column; gap: 16px; max-width: 400px;">
+        <label for="nome">Nome do dispositivo:</label>
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          required
+          placeholder="Ex: Sensor Sala"
+          style="padding: 10px; border-radius: 10px; border: 1px solid var(--muted); font-size: 16px;"
+        />
+
+        <label for="ip">IP do dispositivo:</label>
+        <input
+          type="text"
+          id="ip"
+          name="ip"
+          placeholder="192.168.4.1"
+          required
+          style="padding: 10px; border-radius: 10px; border: 1px solid var(--muted); font-size: 16px;"
+        />
+
+        <button type="submit" class="btn primary" style="width: fit-content; padding: 10px 20px;">
+          Cadastrar
+        </button>
+      </form>
+    </section>
+
+    <footer style="text-align:center; margin-top:24px; color: var(--muted); font-size:13px;">
+      <button class="btn" onclick="window.history.back()">Voltar</button>
+    </footer>
+  </div>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>
